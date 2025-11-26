@@ -1,11 +1,12 @@
-const express = require('express');
-const router = express.Router();
-const productController = require('../controllers/product.controller');
+const router = require('express').Router();
+const controller = require('../controllers/product.controller');
+const { verifyToken, isAdmin } = require('../middlewares/auth.middleware');
 
-router.get('/', productController.getAllProducts);
-router.get('/:id', productController.getProductById);
-router.post('/', productController.createProduct);
-router.put('/:id', productController.updateProduct);
-router.delete('/:id', productController.deleteProduct);
+router.get('/', controller.getAllProducts);
+router.get('/:id', controller.getProductById);
+// Solo admin puede crear/editar/borrar
+router.post('/', verifyToken, isAdmin, controller.createProduct);
+router.put('/:id', verifyToken, isAdmin, controller.updateProduct);
+router.delete('/:id', verifyToken, isAdmin, controller.deleteProduct);
 
 module.exports = router;

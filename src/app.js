@@ -1,24 +1,10 @@
 const express = require('express');
 const cors = require('cors');
-const productsRouter = require('./routes/products');
-
 const app = express();
 
-// Middlewares
-app.use(cors());
+app.use(cors({ origin: '*', credentials: true })); // Cambia '*' por tu URL de Vercel al desplegar
 app.use(express.json());
-
-// Rutas
-app.use('/api/products', productsRouter);
-
-// Ruta raíz
-app.get('/', (req, res) => {
-  res.json({ message: 'API E-commerce funcionando' });
-});
-
-// Manejo de errores 404
-app.use((req, res) => {
-  res.status(404).json({ error: 'Ruta no encontrada' });
-});
+app.use('/api/products', require('./routes/products'));
+app.use('/api/auth', require('./routes/auth'));
 
 module.exports = app;
